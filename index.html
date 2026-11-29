@@ -3,160 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huy Vu | Electrical &amp; Electronic Engineering Projects</title>
-<meta name="description" content="Projects by Huy Vu, Electrical and Electronic Engineering (Honours) graduate, Victoria University: AI ember tracking for powerline bushfire safety, and a solar-powered smart tiny house.">
-<meta property="og:title" content="Huy Vu | Engineering Projects">
-<meta property="og:description" content="AI ember tracking for powerline bushfire safety, and a solar-powered smart tiny house.">
-<meta property="og:image" content="img/tiny_card.jpg">
+<title>Bottle Recognition with a CNN | Huy Vu</title>
+<meta name="description" content="A VGG16 neural network that recognises 24 retail bottles from a phone photo, trained on photos taken in-store. 96.25% fine-tuned test accuracy, built in one 4-week unit.">
+<meta property="og:title" content="Recognising 24 bottles from a phone photo">
+<meta property="og:description" content="Transfer learning with VGG16, a seeded tuning study and an honest look at the limits. Huy Vu, Victoria University.">
+<meta property="og:image" content="img/dataset_grid.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --navy: #0A2240; --navy2: #13305A; --blue: #0870AE; --sky: #7CC8F2;
-  --paper: #F5F8FB; --line: #CDDBE7; --ink: #0A2240; --soft: #3F5166; --mut: #5E7084;
-  --ember: #E8692E; --green: #2BB673; --wrap: 1080px; color-scheme: light;
+  --paper: #F5F8FB; --paper2: #E7EFF6; --line: #CDDBE7; --ink: #0A2240; --soft: #3F5166; --mut: #5E7084;
+  --vio: #8B6CF6; --vio-d: #5B3FD0; --wrap: 1080px; color-scheme: light;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--blue); }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 
-.hero { background: linear-gradient(120deg, var(--navy), var(--navy2)); color: #fff; padding: 72px 0 120px; }
-.name { font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
-.role { font-size: clamp(17px, 2.2vw, 21px); color: var(--sky); font-weight: 600; margin-top: 12px; }
-.intro { font-size: clamp(17px, 2vw, 19px); color: #DCE6F0; max-width: 720px; margin-top: 22px; }
-.intro b { color: #fff; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; }
-.btn.light { background: #fff; color: var(--navy); }
-.btn.ghost { border: 1px solid #3A5D8F; color: #DCE6F0; background: transparent; font-family: inherit; cursor: pointer; }
-.btn.ghost:hover { border-color: #7CC8F2; color: #fff; }
+.top { background: var(--navy); border-bottom: 1px solid #24467A; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.top .brand { color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -0.3px; text-decoration: none; }
+.top nav { display: flex; gap: 20px; font-size: 15px; font-weight: 600; }
+.top nav a { color: #C5D3E0; text-decoration: none; }
+.top nav a:hover { color: #fff; }
+.top nav a.home { color: #B9A8FF; }
 
-.projects { margin-top: -72px; padding-bottom: 72px; }
-.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--sky); margin-bottom: 14px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.proj { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; box-shadow: 0 14px 40px rgba(10,34,64,0.12); transition: transform .15s ease, box-shadow .15s ease; }
-.proj:hover { transform: translateY(-3px); box-shadow: 0 18px 48px rgba(10,34,64,0.18); }
-.proj .img { aspect-ratio: 16 / 9; background: #0A2240; overflow: hidden; }
-.proj .img img { width: 100%; height: 100%; object-fit: cover; }
-.proj .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1.5px; }
-.proj.ember .tag { color: #C2501B; }
-.proj.tiny .tag { color: #1E8A55; }
-.proj.cnn .tag { color: #5B3FD0; }
-.proj .meta { font-size: 14px; color: var(--mut); border-left: 3px solid var(--line); padding-left: 10px; }
-.proj.feature { flex-direction: row; margin-bottom: 24px; }
-.proj.feature .img { flex: 1.1; aspect-ratio: auto; min-height: 300px; }
-.proj.feature .body { flex: 1; padding: 28px; }
-.proj.feature h2 { font-size: 26px; }
-.proj h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.3px; }
-.proj p { color: var(--soft); font-size: 16px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
-.chips span { font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; color: var(--soft); }
-.more { font-weight: 700; font-size: 15px; color: var(--blue); }
+.hero { background: var(--navy); color: #fff; padding: 52px 0 64px; }
+.hero .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #fff; background: var(--vio-d); padding: 6px 14px; border-radius: 99px; }
+h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin: 20px 0 16px; }
+h1 span { color: #B9A8FF; }
+.sub { font-size: clamp(17px, 2vw, 19px); color: #DCE6F0; }
+.sub b { color: #fff; }
+.big { display: flex; align-items: baseline; gap: 14px; margin-top: 24px; }
+.big .v { font-size: clamp(44px, 6vw, 64px); font-weight: 800; color: #B9A8FF; line-height: 1; letter-spacing: -1.5px; }
+.big p { color: #DCE6F0; font-size: 15px; max-width: 260px; }
+.mosaic { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.35); max-width: 420px; margin: 0 auto; }
+.vnote { text-align: center; font-size: 14px; color: #AFC0D2; margin-top: 10px; }
 
-.skills { padding: 8px 0 72px; }
-.skills h3 { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--mut); margin-bottom: 14px; }
-.sk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.sk div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-.sk b { display: block; margin-bottom: 4px; }
-.sk p { color: var(--soft); font-size: 15px; }
+.pfacts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -32px; position: relative; }
+.pfacts div { background: #fff; padding: 16px 18px; }
+.pfacts .k { font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; color: var(--vio-d); text-transform: uppercase; }
+.pfacts .v { font-size: 15.5px; color: var(--ink); margin-top: 4px; }
 
-footer { background: var(--navy); color: #AFC0D2; padding: 30px 0 40px; font-size: 14px; }
+section.s { padding: 64px 0; }
+section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--vio-d); margin-bottom: 10px; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; font-weight: 800; letter-spacing: -0.7px; margin-bottom: 14px; }
+h3 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+.lead { font-size: 18px; color: var(--soft); max-width: 780px; }
+p.body { color: var(--soft); font-size: 16.5px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-top: 26px; counter-reset: st; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+section.alt .step { background: var(--paper); }
+.step::before { counter-increment: st; content: counter(st); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--vio-d); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+.step p { color: var(--soft); font-size: 14.5px; }
+
+.callout { background: linear-gradient(110deg, var(--navy), var(--navy2)); color: #fff; border-radius: 18px; padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.callout .h { font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.15; }
+.callout .h span { color: #B9A8FF; }
+.callout p { color: #DCE6F0; font-size: 16.5px; margin-top: 10px; }
+.runs { display: grid; gap: 10px; }
+.run { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; font-size: 14.5px; color: #DCE6F0; }
+.run .bar { height: 30px; border-radius: 6px; background: #3C5D8E; color: #fff; font-weight: 800; display: flex; align-items: center; padding: 0 10px; font-size: 14px; }
+.run.fix .bar { background: var(--vio); }
+
+.tune { display: grid; gap: 9px; margin-top: 24px; }
+.trow { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: center; }
+.trow .k { font-size: 14.5px; font-weight: 600; color: var(--ink); text-align: right; }
+.trow .track { background: var(--paper2); border-radius: 6px; height: 32px; position: relative; }
+.trow .fill { height: 32px; border-radius: 6px; background: #9DB1C8; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+.trow.best .fill { background: var(--vio-d); }
+.trow.best .k { color: var(--vio-d); }
+.scale { font-size: 13px; color: var(--mut); margin-top: 6px; padding-left: 224px; }
+
+figure { margin-top: 0; }
+figure img { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+figcaption { font-size: 14.5px; color: var(--mut); margin-top: 10px; }
+.takeaway { margin-top: 18px; background: var(--paper2); border-left: 4px solid var(--vio); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 16.5px; color: var(--ink); }
+section.alt .takeaway { background: var(--paper); }
+
+.cmp { display: grid; gap: 10px; margin-top: 18px; }
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 24px; }
+.limit { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+section.alt .limit { background: var(--paper); }
+.limit p { color: var(--soft); font-size: 15px; }
+
+.myrole { margin-top: 24px; background: var(--navy); color: #fff; border-radius: 16px; padding: 26px 28px; display: grid; gap: 10px; max-width: 860px; }
+.myrole h3 { color: #B9A8FF; font-size: 15px; letter-spacing: 1.5px; font-weight: 800; margin: 0; }
+.myrole p { color: #DCE6F0; font-size: 16.5px; }
+.myrole p b { color: #fff; }
+.myrole .mate { color: #AFC0D2; font-size: 15px; border-top: 1px solid #24467A; padding-top: 10px; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.role { border-radius: 14px; padding: 22px; border: 1px solid var(--line); background: #fff; }
+.role.me { background: var(--navy); border: none; color: #fff; }
+.role.me h3 { color: #B9A8FF; }
+.role.me li { color: #DCE6F0; }
+.role ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.role li { padding-left: 22px; position: relative; color: var(--soft); font-size: 16px; }
+.role li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--vio); }
+.note { margin-top: 16px; font-size: 15px; color: var(--mut); }
+
+footer { background: var(--navy); color: #AFC0D2; padding: 34px 0 48px; font-size: 14px; }
+footer .wrap { display: grid; gap: 8px; }
 footer a { color: var(--sky); }
 footer b { color: #fff; }
 
-@media (max-width: 820px) {
-  .grid, .sk { grid-template-columns: 1fr; }
-  .proj.feature { flex-direction: column; }
-  .proj.feature .img { aspect-ratio: 16 / 9; min-height: 0; }
-  .hero { padding: 56px 0 104px; }
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .hero .grid, .two, .callout, .roles, .limits { grid-template-columns: 1fr; }
+  .pfacts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .trow { grid-template-columns: 1fr; gap: 4px; }
+  .trow .k { text-align: left; }
+  .scale { padding-left: 0; }
+  .callout { padding: 26px 22px; }
+  section.s { padding: 48px 0; }
 }
 </style>
 </head>
 <body>
 
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html" class="brand">Huy Vu</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#tuning">Tuning</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limits</a>
+      <a href="../index.html" class="home">← All projects</a>
+    </nav>
+  </div>
+</header>
+
 <section class="hero">
-  <div class="wrap">
-    <p class="name">Huy Vu</p>
-    <p class="role">Electrical &amp; Electronic Engineering (Honours) · Victoria University, Melbourne</p>
-    <p class="intro">I build systems that sense the real world and make sense of the data: from <b>an AI that tracks embers in powerline-fault videos</b> for bushfire safety, to <b>a solar-powered smart house</b> that lights and cools itself.</p>
-    <div class="links">
-      <a class="btn light" href="mailto:vuhuyinau@gmail.com">vuhuyinau@gmail.com</a>
-      <button class="btn ghost" id="copy" type="button">Copy email</button>
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">COMPUTER VISION × RETAIL</span>
+      <h1>Recognising <span>24 bottles</span> from a phone photo</h1>
+      <p class="sub">Barcodes get scratched and torn. My teammate and I trained a neural network to identify a product from a photo instead, using bottles I photographed at the store where I work. My part was the data, the training pipeline and a careful, <b>one-change-at-a-time tuning study</b>.</p>
+      <div class="big"><span class="v">96.25%</span><p>fine-tuned test accuracy across 24 products, up from about 91% at the start</p></div>
+    </div>
+    <div>
+      <div class="mosaic"><img src="img/dataset_grid.jpg" alt="Sixteen of the 24 bottles in the dataset, each photographed on the shop counter"></div>
+      <p class="vnote">16 of the 24 products, photographed in-store with permission</p>
     </div>
   </div>
 </section>
 
-<section class="projects" id="projects">
+<div class="wrap">
+  <div class="pfacts" aria-label="Project facts">
+    <div><p class="k">Time</p><p class="v">One 4-week unit, about 3 weeks of work</p></div>
+    <div><p class="k">Team</p><p class="v">2 people, each running one branch of experiments</p></div>
+    <div><p class="k">Data</p><p class="v">None given: I took about 20 photos of each product</p></div>
+    <div><p class="k">Tools</p><p class="v">Python, TensorFlow/Keras, Google Colab</p></div>
+  </div>
+</div>
+
+<section class="s" id="how">
   <div class="wrap">
-    <p class="eyebrow">PROJECTS</p>
-    <a class="proj ember feature" href="https://vuhuyinau.github.io/ember-tracking/">
-      <div class="img"><img src="img/ember_card.jpg" alt="A burning branch on a live powerline, with each ember the AI found outlined"></div>
-      <div class="body">
-        <span class="tag">HONOURS CAPSTONE · 2026</span>
-        <h2>AI ember tracking for powerline bushfire safety</h2>
-        <p>An AI that finds, tracks and measures every ember thrown off when a branch touches a live wire: 148,530 embers across 93 high-voltage tests.</p>
-        <p class="meta">Individual · about 8 months, alongside other units · learned computer vision during the project</p>
-        <div class="chips"><span>MATLAB</span><span>Deep learning (U-Net)</span><span>Computer vision</span><span>Power systems</span></div>
-        <span class="more">Read the project →</span>
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>Borrow a network that already knows how to see, then teach it these bottles</h2>
+    <p class="lead">Training from scratch on a few hundred photos doesn’t work. Instead we started from VGG16, a network already trained on ImageNet, a huge collection of everyday photos, and retrained only what it needed for our products.</p>
+    <div class="steps">
+      <div class="step"><h3>Photograph</h3><p>About 20 photos of each of 24 products, at different distances and angles, in real store lighting.</p></div>
+      <div class="step"><h3>Augment</h3><p>Make more training images by rotating, shifting, zooming, shearing and changing brightness.</p></div>
+      <div class="step"><h3>Prepare</h3><p>Resize to 128 × 128 and split 70% training, 20% validation, 10% test.</p></div>
+      <div class="step"><h3>Train the head</h3><p>Freeze VGG16 and train a new final layer to choose between the 24 products.</p></div>
+      <div class="step"><h3>Fine-tune</h3><p>Unfreeze the deeper layers and train gently at a low learning rate, so they adapt to labels and bottle details.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <p class="eyebrow" style="color:#B9A8FF">THE PROBLEM I CAUGHT FIRST</p>
+        <p class="h">Same code, same data, <span>three different answers</span></p>
+        <p>Before tuning anything, I ran the unchanged model three times. Accuracy moved by almost four points. At that noise level, any “improvement” could have been pure luck.</p>
+        <p>The data split was seeded, but the network’s starting weights and dropout weren’t. I seeded Python, NumPy and TensorFlow together, so from then on any change in accuracy came from the setting I changed, not from chance.</p>
       </div>
-    </a>
-    <div class="grid">
-      <a class="proj tiny" href="tiny-house/index.html">
-        <div class="img"><img src="img/tiny_card.jpg" alt="The model smart tiny house with its NeoPixel light ring on"></div>
-        <div class="body">
-          <span class="tag">EMBEDDED SYSTEMS · 2025</span>
-          <h2>A smart tiny house that runs itself</h2>
-          <p>A solar-powered model home with a live dashboard, lights that switch on at dusk, auto-cooling and remote control.</p>
-          <p class="meta">Team of 2 · under 2 weeks · built from a fixed component kit</p>
-          <div class="chips"><span>Arduino Uno R4 WiFi</span><span>C/C++</span><span>I²C / SPI sensors</span></div>
-          <span class="more">Read the project →</span>
-        </div>
-      </a>
-      <a class="proj cnn" href="image-classifier/index.html">
-        <div class="img"><img src="img/classifier_card.jpg" alt="Four of the bottles from the dataset, photographed on the shop counter"></div>
-        <div class="body">
-          <span class="tag">ADVANCED ENGINEERING DESIGN · 2026</span>
-          <h2>Recognising 24 bottles from a phone photo</h2>
-          <p>A VGG16 network trained on photos I took at work, tuned one change at a time to 96.25% test accuracy.</p>
-          <p class="meta">Team of 2 · one 4-week unit · own dataset</p>
-          <div class="chips"><span>Python</span><span>TensorFlow / Keras</span><span>Transfer learning</span></div>
-          <span class="more">Read the project →</span>
-        </div>
-      </a>
+      <div class="runs" aria-label="Test accuracy of three identical runs, then the seeded baseline">
+        <div class="run"><span>Run 1</span><div class="bar" style="width:90%">90.00%</div></div>
+        <div class="run"><span>Run 2</span><div class="bar" style="width:91.87%">91.87%</div></div>
+        <div class="run"><span>Run 3</span><div class="bar" style="width:93.75%">93.75%</div></div>
+        <div class="run fix"><span>Seeded</span><div class="bar" style="width:91.04%">91.04%, reproducible</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="skills">
+<section class="s alt" id="tuning">
   <div class="wrap">
-    <h3>WHAT I WORK WITH</h3>
-    <div class="sk">
-      <div><b>Power &amp; electrical</b><p>Power systems, electrical machines, circuit analysis, renewable energy design.</p></div>
-      <div><b>Embedded &amp; control</b><p>Arduino, C/C++, I²C, SPI and UART sensors, control systems, testing and debugging.</p></div>
-      <div><b>Data &amp; AI</b><p>MATLAB, Python, TensorFlow/Keras, computer vision, transfer learning, data pipelines.</p></div>
+    <p class="eyebrow">TUNING · ONE CHANGE AT A TIME</p>
+    <h2>The biggest gain came from the learning rate</h2>
+    <p class="lead">From the seeded baseline, I changed one setting per run and logged every result. Each setting had a sweet spot: going further in either direction made it worse.</p>
+    <div class="tune" aria-label="Fine-tuned test accuracy for each version">
+      <div class="trow"><span class="k">Seeded baseline</span><div class="track"><div class="fill" style="width:55%">91.04%</div></div></div>
+      <div class="trow"><span class="k">Dropout 0.5 → 0.3</span><div class="track"><div class="fill" style="width:60%">92.08%</div></div></div>
+      <div class="trow"><span class="k">Dropout 0.2 (too far)</span><div class="track"><div class="fill" style="width:48%">89.58%</div></div></div>
+      <div class="trow"><span class="k">Unfreeze blocks 4 + 5</span><div class="track"><div class="fill" style="width:69%">93.75%</div></div></div>
+      <div class="trow"><span class="k">Also block 3 (barely helps)</span><div class="track"><div class="fill" style="width:70%">93.96%</div></div></div>
+      <div class="trow best"><span class="k">Learning rate 5 × 10⁻⁵</span><div class="track"><div class="fill" style="width:81%">96.25%</div></div></div>
+      <div class="trow"><span class="k">Learning rate 1 × 10⁻⁴ (too far)</span><div class="track"><div class="fill" style="width:75%">95.00%</div></div></div>
+    </div>
+    <p class="scale">Bars start at 80%, so small differences are visible.</p>
+    <p class="takeaway">Final setup: dropout 0.3, blocks 4 and 5 unfrozen, fine-tuning learning rate 5 × 10⁻⁵. Adding block 3 gained less than one test image’s worth, so I kept the simpler version.</p>
+  </div>
+</section>
+
+<section class="s" id="results">
+  <div class="wrap">
+    <p class="eyebrow">RESULTS</p>
+    <h2>Almost every test image lands on the diagonal</h2>
+    <div class="two" style="margin-top:20px">
+      <figure><img src="img/confusion_matrix.png" alt="Confusion matrix for the final model across 24 products: nearly all test images fall on the diagonal" loading="lazy"><figcaption>Confusion matrix of the final model. Each row is the real product, each column the prediction; the diagonal is correct.</figcaption></figure>
+      <div>
+        <figure><img src="img/training_history.png" alt="Fine-tuning history: training and validation accuracy rise together and stay close" loading="lazy"><figcaption>Fine-tuning history. Training and validation accuracy stay close, with no runaway overfitting.</figcaption></figure>
+        <h3 style="margin-top:26px">What mattered most: the pre-trained starting point</h3>
+        <p class="body">My teammate ran the comparison experiments. Without the ImageNet starting weights, the same network did far worse:</p>
+        <div class="cmp tune" style="margin-top:12px">
+          <div class="trow best"><span class="k">Pre-trained, colour (mine)</span><div class="track"><div class="fill" style="width:96%">96.25%</div></div></div>
+          <div class="trow"><span class="k">Pre-trained, HSV colours</span><div class="track"><div class="fill" style="width:81%">80.83%</div></div></div>
+          <div class="trow"><span class="k">No pre-training (best case)</span><div class="track"><div class="fill" style="width:65%">65.21%</div></div></div>
+        </div>
+        <p class="scale" style="padding-left:0">Bars start at 0%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="limits">
+  <div class="wrap">
+    <p class="eyebrow">HONEST LIMITS</p>
+    <h2>Why 96% is probably optimistic</h2>
+    <div class="limits">
+      <div class="limit"><h3>Near-duplicates in the test set</h3><p>The split was made after augmentation, so a test image could be a shifted copy of a training photo. A test set of only untouched real photos would give a fairer score.</p></div>
+      <div class="limit"><h3>Small real dataset</h3><p>About 20 real photos per product; the rest are augmented copies. The model may partly learn how the copies were made.</p></div>
+      <div class="limit"><h3>One shop, one counter</h3><p>Every photo has the same background and store lighting. Other shops, shelves and lighting were never tested.</p></div>
+      <div class="limit"><h3>Not everything was tuned</h3><p>Batch size, early stopping and augmentation settings stayed at their starting values within the 3-week window.</p></div>
+    </div>
+    <p class="takeaway">Next step: hold out real photos from new angles and other stores as the only test set, then collect more real images of the products the model confuses.</p>
+  </div>
+</section>
+
+<section class="s" id="team">
+  <div class="wrap">
+    <p class="eyebrow">MY ROLE</p>
+    <h2>Data, training and tuning were mine</h2>
+    <div class="myrole">
+      <h3>WHAT I DID</h3>
+      <p>I <b>proposed the project</b> and <b>photographed the dataset</b> at my workplace, <b>built the augmentation and two-stage training pipeline</b>, <b>found and fixed the reproducibility problem</b>, and <b>ran the tuning study</b>. I started from the unit’s lab examples and adapted them to our own photos, adding the data loading, seeding and tuning runs.</p>
+      <p class="mate">My teammate ran the comparison experiments shown in the results (HSV colours and no pre-training).</p>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><b>Huy Vu</b> · Melbourne, VIC · <a href="mailto:vuhuyinau@gmail.com">vuhuyinau@gmail.com</a></p>
+    <p><b>Huy Vu</b> · Bachelor of Engineering (Honours), Electrical and Electronic · Victoria University, Melbourne</p>
+    <p>NEF4206 Advanced Engineering Design · CNN design project · 2026 · Team of 2 · Photos taken at a Bottle Mart store with permission</p>
+    <p><a href="../index.html">← Back to all projects</a></p>
   </div>
 </footer>
 
-<script>
-{
-  const b = document.getElementById('copy');
-  b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('vuhuyinau@gmail.com'); b.textContent = 'Copied ✓'; }
-    catch (e) { b.textContent = 'vuhuyinau@gmail.com'; }
-    setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
-  });
-}
-</script>
 </body>
 </html>
