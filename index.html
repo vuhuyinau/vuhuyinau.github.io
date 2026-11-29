@@ -45,6 +45,12 @@ a { color: var(--blue); }
 .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1.5px; }
 .proj.ember .tag { color: #C2501B; }
 .proj.tiny .tag { color: #1E8A55; }
+.proj.cnn .tag { color: #5B3FD0; }
+.proj .meta { font-size: 14px; color: var(--mut); border-left: 3px solid var(--line); padding-left: 10px; }
+.proj.feature { flex-direction: row; margin-bottom: 24px; }
+.proj.feature .img { flex: 1.1; aspect-ratio: auto; min-height: 300px; }
+.proj.feature .body { flex: 1; padding: 28px; }
+.proj.feature h2 { font-size: 26px; }
 .proj h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.3px; }
 .proj p { color: var(--soft); font-size: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
@@ -64,6 +70,8 @@ footer b { color: #fff; }
 
 @media (max-width: 820px) {
   .grid, .sk { grid-template-columns: 1fr; }
+  .proj.feature { flex-direction: column; }
+  .proj.feature .img { aspect-ratio: 16 / 9; min-height: 0; }
   .hero { padding: 56px 0 104px; }
 }
 </style>
@@ -85,24 +93,37 @@ footer b { color: #fff; }
 <section class="projects" id="projects">
   <div class="wrap">
     <p class="eyebrow">PROJECTS</p>
+    <a class="proj ember feature" href="https://vuhuyinau.github.io/ember-tracking/">
+      <div class="img"><img src="img/ember_card.jpg" alt="A burning branch on a live powerline, with each ember the AI found outlined"></div>
+      <div class="body">
+        <span class="tag">HONOURS CAPSTONE · 2026</span>
+        <h2>AI ember tracking for powerline bushfire safety</h2>
+        <p>An AI that finds, tracks and measures every ember thrown off when a branch touches a live wire: 148,530 embers across 93 high-voltage tests.</p>
+        <p class="meta">Individual · about 8 months, alongside other units · learned computer vision during the project</p>
+        <div class="chips"><span>MATLAB</span><span>Deep learning (U-Net)</span><span>Computer vision</span><span>Power systems</span></div>
+        <span class="more">Read the project →</span>
+      </div>
+    </a>
     <div class="grid">
-      <a class="proj ember" href="https://vuhuyinau.github.io/ember-tracking/">
-        <div class="img"><img src="img/ember_card.jpg" alt="A burning branch on a live powerline, with each ember the AI found outlined"></div>
-        <div class="body">
-          <span class="tag">HONOURS CAPSTONE · 2026</span>
-          <h2>AI ember tracking for powerline bushfire safety</h2>
-          <p>An AI that finds, tracks and measures every ember thrown off when a branch touches a live wire: 148,530 embers across 93 high-voltage tests.</p>
-          <div class="chips"><span>MATLAB</span><span>Deep learning (U-Net)</span><span>Computer vision</span><span>Power systems</span></div>
-          <span class="more">Read the project →</span>
-        </div>
-      </a>
       <a class="proj tiny" href="tiny-house/index.html">
         <div class="img"><img src="img/tiny_card.jpg" alt="The model smart tiny house with its NeoPixel light ring on"></div>
         <div class="body">
           <span class="tag">EMBEDDED SYSTEMS · 2025</span>
           <h2>A smart tiny house that runs itself</h2>
-          <p>From a box of parts to a solar-powered home in under two weeks: live dashboard, lights that switch on at dusk, auto-cooling and remote control.</p>
-          <div class="chips"><span>Arduino Uno R4 WiFi</span><span>C/C++</span><span>I²C / SPI sensors</span><span>Solar energy</span></div>
+          <p>A solar-powered model home with a live dashboard, lights that switch on at dusk, auto-cooling and remote control.</p>
+          <p class="meta">Team of 2 · under 2 weeks · built from a fixed component kit</p>
+          <div class="chips"><span>Arduino Uno R4 WiFi</span><span>C/C++</span><span>I²C / SPI sensors</span></div>
+          <span class="more">Read the project →</span>
+        </div>
+      </a>
+      <a class="proj cnn" href="image-classifier/index.html">
+        <div class="img"><img src="img/classifier_card.jpg" alt="Four of the bottles from the dataset, photographed on the shop counter"></div>
+        <div class="body">
+          <span class="tag">ADVANCED ENGINEERING DESIGN · 2026</span>
+          <h2>Recognising 24 bottles from a phone photo</h2>
+          <p>A VGG16 network trained on photos I took at work, tuned one change at a time to 96.25% test accuracy.</p>
+          <p class="meta">Team of 2 · one 4-week unit · own dataset</p>
+          <div class="chips"><span>Python</span><span>TensorFlow / Keras</span><span>Transfer learning</span></div>
           <span class="more">Read the project →</span>
         </div>
       </a>
@@ -116,7 +137,7 @@ footer b { color: #fff; }
     <div class="sk">
       <div><b>Power &amp; electrical</b><p>Power systems, electrical machines, circuit analysis, renewable energy design.</p></div>
       <div><b>Embedded &amp; control</b><p>Arduino, C/C++, I²C, SPI and UART sensors, control systems, testing and debugging.</p></div>
-      <div><b>Data &amp; AI</b><p>MATLAB, Python, computer vision, neural networks, data pipelines.</p></div>
+      <div><b>Data &amp; AI</b><p>MATLAB, Python, TensorFlow/Keras, computer vision, transfer learning, data pipelines.</p></div>
     </div>
   </div>
 </section>
