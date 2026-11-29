@@ -31,7 +31,8 @@ a { color: var(--blue); }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; }
 .btn.light { background: #fff; color: var(--navy); }
-.btn.ghost { border: 1px solid #3A5D8F; color: #DCE6F0; }
+.btn.ghost { border: 1px solid #3A5D8F; color: #DCE6F0; background: transparent; font-family: inherit; cursor: pointer; }
+.btn.ghost:hover { border-color: #7CC8F2; color: #fff; }
 
 .projects { margin-top: -72px; padding-bottom: 72px; }
 .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--sky); margin-bottom: 14px; }
@@ -75,8 +76,8 @@ footer b { color: #fff; }
     <p class="role">Electrical &amp; Electronic Engineering (Honours) · Victoria University, Melbourne</p>
     <p class="intro">I build systems that sense the real world and make sense of the data: from <b>an AI that tracks embers in powerline-fault videos</b> for bushfire safety, to <b>a solar-powered smart house</b> that lights and cools itself.</p>
     <div class="links">
-      <a class="btn light" href="mailto:vuhuyinau@gmail.com">Email me</a>
-      <a class="btn ghost" href="#projects">See projects ↓</a>
+      <a class="btn light" href="mailto:vuhuyinau@gmail.com">vuhuyinau@gmail.com</a>
+      <button class="btn ghost" id="copy" type="button">Copy email</button>
     </div>
   </div>
 </section>
@@ -126,5 +127,15 @@ footer b { color: #fff; }
   </div>
 </footer>
 
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('vuhuyinau@gmail.com'); b.textContent = 'Copied ✓'; }
+    catch (e) { b.textContent = 'vuhuyinau@gmail.com'; }
+    setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+  });
+}
+</script>
 </body>
 </html>
