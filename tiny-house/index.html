@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Tiny-House Monitoring &amp; Control System | Huy Vu</title>
+<meta name="description" content="A solar-powered smart home for a model tiny house: live energy and air-quality dashboard, auto-lighting at dusk, auto-cooling and remote control. Built from a component kit in under two weeks.">
+<meta property="og:title" content="Smart Tiny-House Monitoring & Control System">
+<meta property="og:description" content="Built from a component kit in under two weeks: dashboard, auto-lighting, auto-cooling and remote control. Huy Vu, Victoria University.">
+<meta property="og:image" content="media/edited_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A2240; --navy2: #13305A; --blue: #0870AE; --sky: #7CC8F2;
+  --paper: #F5F8FB; --paper2: #E7EFF6; --line: #CDDBE7; --ink: #0A2240; --soft: #3F5166; --mut: #5E7084;
+  --green: #2BB673; --green-d: #1E8A55; --amber: #F2A93B;
+  --wrap: 1080px; color-scheme: light;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+b, strong { font-weight: 700; }
+
+.top { background: var(--navy); border-bottom: 1px solid #24467A; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.top .brand { color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -0.3px; text-decoration: none; }
+.top nav { display: flex; gap: 20px; font-size: 15px; font-weight: 600; }
+.top nav a { color: #C5D3E0; text-decoration: none; }
+.top nav a:hover { color: #fff; }
+.top nav a.home { color: var(--green); }
+
+.hero { background: var(--navy); color: #fff; padding: 52px 0 64px; }
+.hero .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--navy); background: var(--green); padding: 6px 14px; border-radius: 99px; }
+h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin: 20px 0 16px; }
+h1 span { color: var(--green); }
+.sub { font-size: clamp(17px, 2vw, 19px); color: #DCE6F0; }
+.sub b { color: #fff; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.facts span { font-size: 14px; font-weight: 600; color: #DCE6F0; border: 1px solid #2D4F80; border-radius: 99px; padding: 6px 12px; }
+.player { border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,0.35); max-width: 380px; margin: 0 auto; }
+.vnote { text-align: center; font-size: 14px; color: #AFC0D2; margin-top: 10px; }
+
+section.s { padding: 64px 0; }
+section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--green-d); margin-bottom: 10px; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; font-weight: 800; letter-spacing: -0.7px; margin-bottom: 14px; }
+h3 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+.lead { font-size: 18px; color: var(--soft); max-width: 780px; }
+p.body { color: var(--soft); font-size: 16.5px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+.kit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.kit span { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14.5px; color: var(--ink); }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.rule { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px; }
+.rule .v { font-size: 30px; font-weight: 800; color: var(--green); line-height: 1.1; }
+.rule p { color: #DCE6F0; font-size: 15px; margin-top: 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.card { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--green); border-radius: 14px; padding: 22px; }
+section.alt .card { background: var(--paper); }
+.card .ic { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--green-d); margin-bottom: 8px; }
+.card p { color: var(--soft); font-size: 15.5px; }
+.card.auto { border-top-color: var(--amber); }
+.card.auto .ic { color: #B9741A; }
+
+figure { margin-top: 26px; }
+figure img, .diagram { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+figcaption { font-size: 14.5px; color: var(--mut); margin-top: 10px; }
+.diagram { padding: 16px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.flow { max-width: 620px; }
+.takeaway { margin-top: 18px; background: var(--paper2); border-left: 4px solid var(--green); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 16.5px; color: var(--ink); }
+section.alt .takeaway { background: var(--paper); }
+
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.role { border-radius: 14px; padding: 22px; border: 1px solid var(--line); background: #fff; }
+.role.me { background: var(--navy); border: none; color: #fff; }
+.role.me h3 { color: var(--green); }
+.role.me li { color: #DCE6F0; }
+.role ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.role li { padding-left: 22px; position: relative; color: var(--soft); font-size: 16px; }
+.role li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+
+.hard { background: linear-gradient(110deg, var(--navy), var(--navy2)); color: #fff; border-radius: 18px; padding: 40px; }
+.hard .h { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+.hard .h span { color: var(--green); }
+.hard p { color: #DCE6F0; font-size: 17px; margin-top: 12px; max-width: 820px; }
+.hard p b { color: #fff; }
+
+.raw { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+.raw .player { max-width: 340px; }
+
+footer { background: var(--navy); color: #AFC0D2; padding: 34px 0 48px; font-size: 14px; }
+footer .wrap { display: grid; gap: 8px; }
+footer a { color: var(--sky); }
+footer b { color: #fff; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .hero .grid, .two, .raw, .roles { grid-template-columns: 1fr; }
+  .cards, .rules { grid-template-columns: 1fr; }
+  .hard { padding: 28px 22px; }
+  .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .diagram svg { min-width: 760px; }
+  .scrollhint { display: block !important; }
+  section.s { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html" class="brand">Huy Vu</a>
+    <nav aria-label="Sections">
+      <a href="#challenge">The challenge</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#raw">Unedited demo</a>
+      <a href="../index.html" class="home">← All projects</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">EMBEDDED SYSTEMS × SMART HOME</span>
+      <h1>A smart tiny house that <span>runs itself</span></h1>
+      <p class="sub">We were handed a model tiny house and a box of parts, and asked to make it smart. In <b>under two weeks</b>, my teammate and I turned it into a solar-powered home with a live energy and air-quality dashboard, <b>lights that switch on at dusk</b>, <b>a fan that cools the house by itself</b>, and remote control of every room.</p>
+      <div class="facts">
+        <span>Arduino Uno R4 WiFi</span><span>C/C++</span><span>4 × I²C sensors</span><span>SPI e-paper</span><span>IR remote</span><span>Team of 2</span>
+      </div>
+    </div>
+    <div>
+      <div class="player">
+        <video src="media/demo_edited.mp4" poster="media/edited_poster.jpg" controls muted playsinline preload="metadata" aria-label="Captioned demo of every feature of the smart tiny house"></video>
+      </div>
+      <p class="vnote">The features, captioned · 1 min 31 s · <a href="#raw" style="color:var(--sky)">see the unedited take</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="challenge">
+  <div class="wrap">
+    <p class="eyebrow">THE CHALLENGE</p>
+    <h2>We were given the parts. The features were up to us.</h2>
+    <p class="lead">Tiny houses are one response to Victoria’s housing crisis. Architecture and building design students built the model houses; our job, as electrical engineering students, was to make them smart and sustainable. We were given a kit of components and a list of goals. <b>What to build, and how, was our call.</b></p>
+    <div class="kit" aria-label="Components provided">
+      <span>Solar panels</span><span>Battery + power board</span><span>Battery gauge</span><span>Power monitor</span><span>Light sensor</span><span>Temperature, humidity &amp; gas sensor</span><span>IR remote + receiver</span><span>E-paper display</span><span>NeoPixel LED ring</span><span>Fan</span><span>Arduino Uno R4 WiFi</span>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="v">&lt; 2 weeks</span><p>From first idea to a working house: design, wiring, code and debugging.</p></div>
+      <div class="rule"><span class="v">1 board</span><p>Every sensor, light, fan and display runs from one Arduino.</p></div>
+      <div class="rule"><span class="v">Net zero</span><p>The goal: the house should use less energy than its solar panels collect.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="features">
+  <div class="wrap">
+    <p class="eyebrow">WHAT IT DOES</p>
+    <h2>Six features, two of them fully automatic</h2>
+    <div class="cards">
+      <div class="card auto"><p class="ic">AUTOMATIC</p><h3>Lights on at dusk</h3><p>In Smart mode, when the light sensor drops below 100 lux, as it does at sunset, the NeoPixel ring switches on by itself, and off again when it’s bright.</p></div>
+      <div class="card auto"><p class="ic">AUTOMATIC</p><h3>Auto-cooling</h3><p>Above 27 °C the fan switches on at 50% and the LED matrix on the Arduino shows a warning, like a small air-conditioner.</p></div>
+      <div class="card"><p class="ic">MONITORING</p><h3>Live dashboard</h3><p>A low-power e-paper screen shows voltage, current, power, temperature, humidity, battery level and light, refreshed every 10 seconds.</p></div>
+      <div class="card"><p class="ic">CONTROL</p><h3>Remote control</h3><p>One IR remote switches each room’s light, the fan and its speed, and turns Smart mode on or off.</p></div>
+      <div class="card"><p class="ic">CONTROL</p><h3>Dimmable lighting</h3><p>A knob sets the ring’s brightness. It’s read every 40 ms, so the light follows your hand smoothly.</p></div>
+      <div class="card"><p class="ic">ENERGY</p><h3>Solar-charged battery</h3><p>Roof panels charge the battery. A power monitor tracks what the house uses and a battery gauge tracks what’s left.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>One board runs everything</h2>
+    <p class="lead">All four sensors share one I²C connection, the display talks over SPI, and everything else hangs off the Arduino’s pins.</p>
+    <p class="scrollhint" style="display:none;font-size:14px;color:var(--mut);margin-top:18px">Swipe the diagram sideways to see it all →</p>
+    <div class="diagram" style="margin-top:10px">
+      <svg viewBox="0 0 980 430" role="img" aria-label="System diagram: solar panels charge the battery; four I2C sensors, the IR receiver and the knob feed the Arduino Uno R4 WiFi, which drives the e-paper display, NeoPixel ring, fan, room lights and LED matrix">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E7084"/></marker>
+        </defs>
+        <style>
+          .d-bx{fill:#F5F8FB;stroke:#CDDBE7;stroke-width:1.5}
+          .d-gr{fill:#EAF8F1;stroke:#2BB673;stroke-width:1.5}
+          .d-t{font:600 15px Inter,system-ui,sans-serif;fill:#0A2240}
+          .d-s{font:400 12.5px Inter,system-ui,sans-serif;fill:#5E7084}
+          .d-h{font:800 12px Inter,system-ui,sans-serif;fill:#1E8A55;letter-spacing:1.5px}
+          .d-ln{stroke:#5E7084;stroke-width:1.6;fill:none}
+        </style>
+        <text x="20" y="28" class="d-h">INPUTS</text>
+        <rect x="20" y="42" width="270" height="198" rx="12" class="d-bx"/>
+        <text x="36" y="66" class="d-s">I²C chain (Qwiic)</text>
+        <text x="36" y="94" class="d-t">BME680</text><text x="118" y="94" class="d-s">temp · humidity · gas</text>
+        <text x="36" y="128" class="d-t">VEML6030</text><text x="132" y="128" class="d-s">light level</text>
+        <text x="36" y="162" class="d-t">INA219</text><text x="108" y="162" class="d-s">voltage · current · power</text>
+        <text x="36" y="196" class="d-t">MAX17048</text><text x="130" y="196" class="d-s">battery level</text>
+        <text x="36" y="226" class="d-s">all four on one 2-wire bus</text>
+        <rect x="20" y="256" width="270" height="52" rx="12" class="d-bx"/>
+        <text x="36" y="287" class="d-t">IR receiver</text><text x="138" y="287" class="d-s">remote commands</text>
+        <rect x="20" y="322" width="270" height="52" rx="12" class="d-bx"/>
+        <text x="36" y="353" class="d-t">Knob</text><text x="86" y="353" class="d-s">potentiometer → brightness</text>
+
+        <rect x="370" y="140" width="240" height="130" rx="16" class="d-gr"/>
+        <text x="490" y="190" text-anchor="middle" class="d-t" style="font-size:18px;font-weight:800">Arduino Uno R4 WiFi</text>
+        <text x="490" y="214" text-anchor="middle" class="d-s">C/C++ · one main loop</text>
+        <text x="490" y="236" text-anchor="middle" class="d-s">timers: 40 ms · 10 s</text>
+
+        <path d="M290 140 C 330 140, 330 190, 368 190" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M290 282 C 330 282, 330 225, 368 225" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M290 348 C 340 348, 340 250, 368 250" class="d-ln" marker-end="url(#ar)"/>
+
+        <text x="690" y="28" class="d-h">OUTPUTS</text>
+        <rect x="690" y="42" width="270" height="52" rx="12" class="d-bx"/><text x="706" y="73" class="d-t">E-paper display</text><text x="836" y="73" class="d-s">SPI · dashboard</text>
+        <rect x="690" y="106" width="270" height="52" rx="12" class="d-bx"/><text x="706" y="137" class="d-t">NeoPixel ring</text><text x="822" y="137" class="d-s">16 LEDs · dimmable</text>
+        <rect x="690" y="170" width="270" height="52" rx="12" class="d-bx"/><text x="706" y="201" class="d-t">Fan</text><text x="746" y="201" class="d-s">auto-cooling · remote speed</text>
+        <rect x="690" y="234" width="270" height="52" rx="12" class="d-bx"/><text x="706" y="265" class="d-t">Room lights × 3</text><text x="834" y="265" class="d-s">remote on/off</text>
+        <rect x="690" y="298" width="270" height="52" rx="12" class="d-bx"/><text x="706" y="329" class="d-t">LED matrix</text><text x="800" y="329" class="d-s">heat warning</text>
+        <path d="M612 175 C 650 175, 650 68, 688 68" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M612 190 C 650 190, 650 132, 688 132" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M612 205 L 688 196" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M612 230 C 650 230, 650 260, 688 260" class="d-ln" marker-end="url(#ar)"/>
+        <path d="M612 250 C 650 250, 650 324, 688 324" class="d-ln" marker-end="url(#ar)"/>
+
+        <rect x="370" y="330" width="240" height="70" rx="12" class="d-bx"/>
+        <text x="490" y="360" text-anchor="middle" class="d-t">Solar panels → battery</text>
+        <text x="490" y="382" text-anchor="middle" class="d-s">powers the house</text>
+        <path d="M490 330 L 490 272" class="d-ln" marker-end="url(#ar)"/>
+      </svg>
+    </div>
+
+    <div class="two" style="margin-top:44px">
+      <figure style="margin-top:0" class="flow"><img src="img/flowchart.png" alt="Program flowchart: initialise, then a main loop that handles remote commands, reads the knob every 40 ms, and reads the sensors every 10 seconds to run auto-cooling, auto-lighting and update the e-paper" loading="lazy"></figure>
+      <div>
+        <h3>The program in plain words</h3>
+        <p class="body">The Arduino runs one loop, over and over. Instead of pausing the whole program, it uses timers so each job runs at its own pace:</p>
+        <ul class="body" style="padding-left:20px; margin-top:10px; display:grid; gap:8px">
+          <li><b>Every pass:</b> check for a remote button and act on it.</li>
+          <li><b>Every 40 ms:</b> read the knob and set the ring’s brightness.</li>
+          <li><b>Every 10 s:</b> read all sensors, run auto-cooling and auto-lighting, and refresh the e-paper.</li>
+        </ul>
+        <p class="takeaway">The e-paper keeps its image with no power, so refreshing it only every 10 seconds saves energy, which matters for a house running on a small solar battery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="team">
+  <div class="wrap">
+    <p class="eyebrow">WHO DID WHAT</p>
+    <h2>Two of us, one house</h2>
+    <div class="roles">
+      <div class="role me">
+        <h3>Me (Huy)</h3>
+        <ul>
+          <li>Wrote most of the code</li>
+          <li>Led the debugging</li>
+          <li>Integrated every part into one working system</li>
+          <li>Came up with half of the features</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>My teammate</h3>
+        <ul>
+          <li>Did most of the wiring</li>
+          <li>Came up with half of the features</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="hard">
+      <p class="eyebrow" style="color:var(--green)">THE HARD PART</p>
+      <p class="h">Every part worked on its own.<br><span>Making them work together was the real job.</span></p>
+      <p>In the labs we learned each component separately. Putting all of them on one Arduino was different: once everything ran at the same time, some of the smart features needed real debugging.</p>
+      <p>One example: the IR remote sometimes responded with a delay. When a light didn’t change straight away, we couldn’t tell whether the button press was missed, the code was wrong, or the board was simply busy. <b>Most of the debugging was integration: getting every feature to behave correctly as one system, not just on its own.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="raw">
+  <div class="wrap raw">
+    <div class="player">
+      <video src="media/demo_raw.mp4" poster="media/raw_poster.jpg" controls playsinline preload="none" aria-label="Full unedited demo recording, one take, with sound"></video>
+    </div>
+    <div>
+      <p class="eyebrow">UNEDITED</p>
+      <h2>The full demo, exactly as recorded</h2>
+      <p class="lead">One take, recorded in the lab on demo day, with sound. Nothing cut, nothing added. The captioned version above is made only from this footage.</p>
+      <p class="body" style="margin-top:12px">3 min 47 s</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Huy Vu</b> · Bachelor of Engineering (Honours), Electrical and Electronic · Victoria University, Melbourne</p>
+    <p>NEE3203 Embedded Systems · Project-based learning: Smart Home Systems for Tiny Houses · 2025 · Team of 2</p>
+    <p><a href="../index.html">← Back to all projects</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
