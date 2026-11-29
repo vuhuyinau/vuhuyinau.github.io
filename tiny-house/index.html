@@ -57,7 +57,11 @@ p.body { color: var(--soft); font-size: 16.5px; }
 
 .kit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .kit span { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14.5px; color: var(--ink); }
-.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.pfacts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: -32px; position: relative; }
+.pfacts div { background: #fff; padding: 16px 18px; }
+.pfacts .k { font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; color: var(--green-d); text-transform: uppercase; }
+.pfacts .v { font-size: 15.5px; color: var(--ink); margin-top: 4px; }
+.rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px; }
 .rule { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px; }
 .rule .v { font-size: 30px; font-weight: 800; color: var(--green); line-height: 1.1; }
 .rule p { color: #DCE6F0; font-size: 15px; margin-top: 6px; }
@@ -79,6 +83,11 @@ figcaption { font-size: 14.5px; color: var(--mut); margin-top: 10px; }
 .takeaway { margin-top: 18px; background: var(--paper2); border-left: 4px solid var(--green); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 16.5px; color: var(--ink); }
 section.alt .takeaway { background: var(--paper); }
 
+.myrole { margin-top: 24px; background: var(--navy); color: #fff; border-radius: 16px; padding: 26px 28px; display: grid; gap: 10px; max-width: 860px; }
+.myrole h3 { color: var(--green); font-size: 15px; letter-spacing: 1.5px; font-weight: 800; margin: 0; }
+.myrole p { color: #DCE6F0; font-size: 16.5px; }
+.myrole p b { color: #fff; }
+.myrole .mate { color: #AFC0D2; font-size: 15px; border-top: 1px solid #24467A; padding-top: 10px; }
 .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .role { border-radius: 14px; padding: 22px; border: 1px solid var(--line); background: #fff; }
 .role.me { background: var(--navy); border: none; color: #fff; }
@@ -106,6 +115,7 @@ footer b { color: #fff; }
   .top nav { display: none; }
   .hero .grid, .two, .raw, .roles { grid-template-columns: 1fr; }
   .cards, .rules { grid-template-columns: 1fr; }
+  .pfacts { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .hard { padding: 28px 22px; }
   .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .diagram svg { min-width: 760px; }
@@ -148,6 +158,15 @@ footer b { color: #fff; }
   </div>
 </section>
 
+<div class="wrap">
+  <div class="pfacts" aria-label="Project facts">
+    <div><p class="k">Time</p><p class="v">Under 2 weeks, from first idea to a working house</p></div>
+    <div><p class="k">Team</p><p class="v">2 people: I did most of the code, debugging and integration</p></div>
+    <div><p class="k">Given</p><p class="v">A model tiny house and a fixed kit of components</p></div>
+    <div><p class="k">Built</p><p class="v">Every feature, from the wiring to the program</p></div>
+  </div>
+</div>
+
 <section class="s" id="challenge">
   <div class="wrap">
     <p class="eyebrow">THE CHALLENGE</p>
@@ -157,7 +176,6 @@ footer b { color: #fff; }
       <span>Solar panels</span><span>Battery + power board</span><span>Battery gauge</span><span>Power monitor</span><span>Light sensor</span><span>Temperature, humidity &amp; gas sensor</span><span>IR remote + receiver</span><span>E-paper display</span><span>NeoPixel LED ring</span><span>Fan</span><span>Arduino Uno R4 WiFi</span>
     </div>
     <div class="rules">
-      <div class="rule"><span class="v">&lt; 2 weeks</span><p>From first idea to a working house: design, wiring, code and debugging.</p></div>
       <div class="rule"><span class="v">1 board</span><p>Every sensor, light, fan and display runs from one Arduino.</p></div>
       <div class="rule"><span class="v">Net zero</span><p>The goal: the house should use less energy than its solar panels collect.</p></div>
     </div>
@@ -257,25 +275,12 @@ footer b { color: #fff; }
 
 <section class="s alt" id="team">
   <div class="wrap">
-    <p class="eyebrow">WHO DID WHAT</p>
-    <h2>Two of us, one house</h2>
-    <div class="roles">
-      <div class="role me">
-        <h3>Me (Huy)</h3>
-        <ul>
-          <li>Wrote most of the code</li>
-          <li>Led the debugging</li>
-          <li>Integrated every part into one working system</li>
-          <li>Came up with half of the features</li>
-        </ul>
-      </div>
-      <div class="role">
-        <h3>My teammate</h3>
-        <ul>
-          <li>Did most of the wiring</li>
-          <li>Came up with half of the features</li>
-        </ul>
-      </div>
+    <p class="eyebrow">MY ROLE</p>
+    <h2>Code, debugging and integration were mine</h2>
+    <div class="myrole">
+      <h3>WHAT I DID</h3>
+      <p>I <b>wrote most of the code</b>, <b>led the debugging</b> and <b>integrated every part into one working system</b>. We came up with the features together.</p>
+      <p class="mate">My teammate did most of the wiring.</p>
     </div>
   </div>
 </section>

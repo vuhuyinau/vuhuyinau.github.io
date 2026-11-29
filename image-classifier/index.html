@@ -95,6 +95,11 @@ section.alt .takeaway { background: var(--paper); }
 section.alt .limit { background: var(--paper); }
 .limit p { color: var(--soft); font-size: 15px; }
 
+.myrole { margin-top: 24px; background: var(--navy); color: #fff; border-radius: 16px; padding: 26px 28px; display: grid; gap: 10px; max-width: 860px; }
+.myrole h3 { color: #B9A8FF; font-size: 15px; letter-spacing: 1.5px; font-weight: 800; margin: 0; }
+.myrole p { color: #DCE6F0; font-size: 16.5px; }
+.myrole p b { color: #fff; }
+.myrole .mate { color: #AFC0D2; font-size: 15px; border-top: 1px solid #24467A; padding-top: 10px; }
 .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .role { border-radius: 14px; padding: 22px; border: 1px solid var(--line); background: #fff; }
 .role.me { background: var(--navy); border: none; color: #fff; }
@@ -252,27 +257,13 @@ footer b { color: #fff; }
 
 <section class="s" id="team">
   <div class="wrap">
-    <p class="eyebrow">WHO DID WHAT</p>
-    <h2>Two branches, one finding</h2>
-    <div class="roles">
-      <div class="role me">
-        <h3>Me (Huy)</h3>
-        <ul>
-          <li>Proposed the project and photographed the dataset at my workplace</li>
-          <li>Built the augmentation and two-stage training pipeline</li>
-          <li>Found and fixed the reproducibility problem</li>
-          <li>Ran the tuning study; wrote the results, conclusion and code appendix</li>
-        </ul>
-      </div>
-      <div class="role">
-        <h3>My teammate</h3>
-        <ul>
-          <li>Ran the HSV-colour and no-pre-training experiments</li>
-          <li>Wrote the background and literature review, and structured the report</li>
-        </ul>
-      </div>
+    <p class="eyebrow">MY ROLE</p>
+    <h2>Data, training and tuning were mine</h2>
+    <div class="myrole">
+      <h3>WHAT I DID</h3>
+      <p>I <b>proposed the project</b> and <b>photographed the dataset</b> at my workplace, <b>built the augmentation and two-stage training pipeline</b>, <b>found and fixed the reproducibility problem</b>, and <b>ran the tuning study</b>. I started from the unit’s lab examples and adapted them to our own photos, adding the data loading, seeding and tuning runs.</p>
+      <p class="mate">My teammate ran the comparison experiments shown in the results (HSV colours and no pre-training).</p>
     </div>
-    <p class="note">The pipeline started from the unit’s lab examples. I adapted it to our own photos and added the data loading, the seeding and the tuning runs.</p>
   </div>
 </section>
 
